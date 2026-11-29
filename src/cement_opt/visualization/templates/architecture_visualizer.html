@@ -2175,8 +2175,685 @@
     font-weight: 700;
     font-size: 9.5px;
   }
+  /* =========================================================================
+     UX REVAMP: FULL-VIEWPORT SPATIAL COCKPIT (100vw x 100dvh, DIGITAL TWIN FIRST)
+     ========================================================================= */
+  :root {
+    --cockpit-bg: #070b14;
+    --cockpit-surface: #0d1422;
+    --cockpit-elevated: #121c2e;
+    --cockpit-border: rgba(148, 163, 184, 0.14);
+    --cockpit-border-strong: rgba(148, 163, 184, 0.26);
+    --cockpit-text: #e2e8f0;
+    --cockpit-muted: #94a3b8;
+    --rail-width: 416px;
+  }
+  html, body {
+    height: 100%;
+    background: var(--cockpit-bg);
+    color: var(--cockpit-text);
+    overflow: hidden;
+  }
+  .viz-root {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    gap: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--cockpit-bg);
+  }
+  /* Slim single-row 48px Top Command Bar */
+  #header-panel.topbar {
+    flex: 0 0 auto;
+    height: 48px;
+    padding: 0 14px;
+    border: none;
+    border-bottom: 1px solid var(--cockpit-border);
+    border-radius: 0;
+    background: var(--cockpit-surface);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    position: relative;
+    z-index: 40;
+  }
+  .topbar-left, .topbar-center, .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-right: 10px;
+    border-right: 1px solid var(--cockpit-border);
+    min-width: 0;
+  }
+  .brand-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.75);
+    flex: 0 0 auto;
+  }
+  .topbar-brand .title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 240px;
+  }
+  .topbar-brand .sub {
+    display: none;
+  }
+  .topbar .op-mode-switch {
+    padding: 2px;
+    background: rgba(7, 11, 20, 0.72);
+    border-color: var(--cockpit-border-strong);
+  }
+  .topbar .op-mode-btn {
+    padding: 3px 8px;
+    font-size: 10.5px;
+  }
+  .topbar .pill-btn {
+    padding: 4px 9px;
+    font-size: 10.5px;
+    border-radius: 6px;
+    background: rgba(18, 28, 46, 0.78);
+    border-color: var(--cockpit-border-strong);
+    white-space: nowrap;
+  }
+  .topbar .inject-now-btn {
+    padding: 4px 9px;
+    font-size: 10.5px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .regime-seg {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 7px;
+    background: rgba(7, 11, 20, 0.72);
+    border: 1px solid var(--cockpit-border);
+  }
+  .regime-seg .pill-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--cockpit-muted);
+    padding: 3px 8px;
+    font-size: 10.5px;
+    font-weight: 600;
+  }
+  .regime-seg .pill-btn:hover {
+    color: #f8fafc;
+    background: rgba(148, 163, 184, 0.1);
+    border-color: transparent;
+  }
+  .regime-seg .pill-btn.active {
+    background: rgba(14, 165, 233, 0.2);
+    color: #7dd3fc;
+    border-color: rgba(56, 189, 248, 0.45);
+  }
+  .regime-seg .pill-btn.warn-active {
+    background: rgba(217, 119, 6, 0.22);
+    color: #fcd34d;
+    border-color: rgba(245, 158, 11, 0.5);
+  }
+  .tools-menu-wrap {
+    position: relative;
+  }
+  .tools-trigger-btn {
+    appearance: none;
+    border: 1px solid var(--cockpit-border-strong);
+    background: rgba(18, 28, 46, 0.9);
+    color: #e2e8f0;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 10.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: border-color 0.14s ease, background 0.14s ease;
+  }
+  .tools-trigger-btn:hover, .tools-trigger-btn.active {
+    border-color: #38bdf8;
+    background: rgba(14, 165, 233, 0.14);
+    color: #f8fafc;
+  }
+  .tools-popover {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    width: 344px;
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    background: #0f172a;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 10px;
+    padding: 10px 12px;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .tools-popover.hidden {
+    display: none;
+  }
+  .tools-group-label {
+    font-size: 9.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+    margin-bottom: 5px;
+  }
+  .tools-action-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .tools-action-grid .pill-btn {
+    justify-content: flex-start;
+    width: 100%;
+    padding: 6px 8px;
+    font-size: 10.5px;
+  }
+  .tools-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .tools-stack .plant-select,
+  .tools-stack .sup-mode-pill,
+  .tools-stack .pill-btn,
+  .tools-stack .ai-compare-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .tools-divider {
+    height: 1px;
+    background: var(--cockpit-border);
+  }
+  .rail-toggle-btn {
+    appearance: none;
+    border: 1px solid var(--cockpit-border-strong);
+    background: rgba(18, 28, 46, 0.78);
+    color: var(--cockpit-muted);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .rail-toggle-btn:hover {
+    color: #f8fafc;
+    border-color: #38bdf8;
+  }
+
+  /* Primary Workspace Grid: Left Digital Twin Stage + Right Contextual Rail */
+  #twin-view {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  #twin-view.hidden {
+    display: none;
+  }
+  .cockpit-shell {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--rail-width);
+    transition: grid-template-columns 0.2s ease;
+    overflow: hidden;
+  }
+  .cockpit-shell.rail-collapsed {
+    grid-template-columns: minmax(0, 1fr) 0px;
+  }
+
+  /* LEFT STAGE COLUMN: Slim KPI Ribbon + Hero P&ID + Collapsible Trend Dock */
+  .stage-col {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    background: var(--cockpit-bg);
+  }
+  .kpi-ribbon.scoreboard {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0 12px;
+    height: 46px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    background: rgba(13, 20, 34, 0.82);
+    border-bottom: 1px solid var(--cockpit-border);
+  }
+  .kpi-ribbon .kpi-card {
+    background: transparent;
+    border: none;
+    border-right: 1px solid var(--cockpit-border);
+    border-radius: 0;
+    padding: 5px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+  }
+  .kpi-ribbon .kpi-card:last-child {
+    border-right: none;
+  }
+  .kpi-ribbon .kpi-top-line {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .kpi-ribbon .kpi-label {
+    font-size: 9.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748b;
+    white-space: nowrap;
+  }
+  .kpi-ribbon .kpi-val {
+    font-size: 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+    margin: 0;
+    white-space: nowrap;
+  }
+  .kpi-ribbon .kpi-sub {
+    font-size: 9.5px;
+    line-height: 1.2;
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Hero Digital Twin Panel */
+  #zone-a-panel.stage-pid-panel {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 0;
+    background: #08101d;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  .stage-float-bar {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    right: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    pointer-events: none;
+    z-index: 12;
+  }
+  .stage-float-bar > * {
+    pointer-events: auto;
+  }
+  .stage-hint-pill {
+    font-size: 10px;
+    font-weight: 600;
+    color: #94a3b8;
+    background: rgba(8, 16, 29, 0.78);
+    border: 1px solid var(--cockpit-border);
+    padding: 3px 9px;
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+  }
+  #zone-a-panel.stage-pid-panel .scada-wrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  #zone-a-panel.stage-pid-panel .scada-svg {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    display: block;
+  }
+
+  /* Floating ISA-18.2 Interlock & Impact Strip inside Stage (Zero Layout Shift) */
+  .stage-col .isa-interlock-banner {
+    position: absolute;
+    top: 54px;
+    left: 14px;
+    right: 14px;
+    z-index: 25;
+    margin: 0;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  }
+  .stage-col #impact-strip {
+    position: absolute;
+    bottom: 44px;
+    left: 14px;
+    right: 14px;
+    z-index: 20;
+    margin: 0;
+    padding: 7px 12px;
+    background: rgba(15, 23, 42, 0.94);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Collapsible Bottom Trend Dock */
+  #dcs-oscilloscope-panel.trend-dock {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-top: 1px solid var(--cockpit-border);
+    border-radius: 0;
+    background: var(--cockpit-surface);
+  }
+  .trend-dock-bar {
+    height: 36px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .trend-dock-bar .dcs-ticker-bar {
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .trend-dock-bar .dcs-ticker-msg {
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .trend-dock-drawer {
+    padding: 6px 12px 8px 12px;
+    border-top: 1px solid var(--cockpit-border);
+    background: #0a111e;
+  }
+  .trend-dock-drawer.hidden {
+    display: none;
+  }
+  .trend-dock-drawer .dcs-osc-head {
+    margin-bottom: 4px;
+  }
+  .trend-dock-drawer .dcs-osc-svg {
+    height: 118px;
+  }
+  .trend-toggle-btn {
+    appearance: none;
+    border: 1px solid var(--cockpit-border-strong);
+    background: rgba(18, 28, 46, 0.9);
+    color: #cbd5e1;
+    border-radius: 5px;
+    padding: 3px 9px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+  .trend-toggle-btn:hover, .trend-toggle-btn.active {
+    border-color: #38bdf8;
+    color: #7dd3fc;
+    background: rgba(14, 165, 233, 0.14);
+  }
+
+  /* RIGHT CONTEXTUAL INSPECTOR RAIL (4 Single-Focus Tabs) */
+  .inspector-rail {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--cockpit-surface);
+    border-left: 1px solid var(--cockpit-border);
+    overflow: hidden;
+  }
+  .cockpit-shell.rail-collapsed .inspector-rail {
+    border-left: none;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .rail-tab-bar {
+    flex: 0 0 auto;
+    height: 46px;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    border-bottom: 1px solid var(--cockpit-border);
+    background: rgba(13, 20, 34, 0.95);
+  }
+  .rail-tabs-group {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3px;
+    flex: 1 1 auto;
+    background: rgba(7, 11, 20, 0.65);
+    padding: 3px;
+    border-radius: 7px;
+    border: 1px solid var(--cockpit-border);
+  }
+  .rail-tab-btn {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--cockpit-muted);
+    border-radius: 5px;
+    padding: 5px 4px;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    white-space: nowrap;
+    transition: all 0.14s ease;
+  }
+  .rail-tab-btn:hover {
+    color: #f8fafc;
+    background: rgba(148, 163, 184, 0.08);
+  }
+  .rail-tab-btn.active {
+    background: rgba(14, 165, 233, 0.18);
+    color: #7dd3fc;
+    border-color: rgba(56, 189, 248, 0.42);
+  }
+  .rail-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 12px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+  }
+  .rail-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .rail-pane.hidden {
+    display: none;
+  }
+  /* Flatten redundant card chrome inside rail panes */
+  .inspector-rail .panel {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .inspector-rail .sub-panel {
+    background: rgba(18, 28, 46, 0.52);
+    border: 1px solid var(--cockpit-border);
+    border-radius: 8px;
+    padding: 10px 11px;
+    margin: 0 !important;
+  }
+  .inspector-rail .sliders-grid {
+    grid-template-columns: 1fr !important;
+    gap: 6px;
+  }
+  .inspector-rail .inspector-grid,
+  .inspector-rail .streams-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .inspector-rail .whatif-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .inspector-rail .whatif-title-group {
+    justify-content: space-between;
+  }
+  .inspector-rail .disturb-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .inspector-rail .disturb-row .pill-btn {
+    justify-content: center;
+    padding: 5px 7px;
+    font-size: 10.5px;
+  }
+  .inspector-rail .optimize-cta-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+  .rail-unit-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  .rail-unit-bar .unit-chip-btn {
+    font-size: 9.5px;
+    padding: 3px 6px;
+    background: rgba(18, 28, 46, 0.72);
+    border-color: var(--cockpit-border);
+  }
+  .rail-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .rail-section-head .title {
+    font-size: 12.5px;
+  }
+  .rail-section-head .sub {
+    font-size: 10.5px;
+  }
+
+  /* Compact Flowchart View aligned cleanly in full viewport */
+  #compact-view {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 16px 24px;
+    background: var(--cockpit-bg);
+  }
+  #compact-view.hidden {
+    display: none;
+  }
+  #compact-view .panel {
+    max-width: 1240px;
+    margin: 0 auto;
+    background: var(--cockpit-surface);
+    border-color: var(--cockpit-border);
+  }
+
+  /* Responsive fallback for tablets & narrow screens (<1080px) */
+  @media (max-width: 1080px) {
+    html, body {
+      height: auto;
+      overflow: auto;
+    }
+    .viz-root {
+      height: auto;
+      min-height: 100dvh;
+      overflow: visible;
+    }
+    #header-panel.topbar {
+      height: auto;
+      flex-wrap: wrap;
+      padding: 8px 12px;
+    }
+    .cockpit-shell,
+    .cockpit-shell.rail-collapsed {
+      grid-template-columns: 1fr;
+      overflow: visible;
+    }
+    .cockpit-shell.rail-collapsed .inspector-rail {
+      display: none;
+    }
+    #zone-a-panel.stage-pid-panel .scada-svg {
+      max-height: 520px;
+    }
+    .inspector-rail {
+      border-left: none;
+      border-top: 1px solid var(--cockpit-border);
+    }
+    .kpi-ribbon.scoreboard {
+      height: auto;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
   @media print {
-    body {
+    html, body, .viz-root {
+      height: auto !important;
+      width: auto !important;
+      overflow: visible !important;
       background: #ffffff !important;
       color: #000000 !important;
       margin: 0 !important;
@@ -2215,127 +2892,144 @@
 <body>
 <div class="viz-root">
 
-  <!-- TOP CONTROL HEADER & VIEW SWITCHER -->
-  <section class="panel" id="header-panel">
-    <div class="head-row">
-      <div>
-        <h2 class="title" id="plant-main-title">Legacy Cement Plant Digital Twin — Zero-CapEx Predictive Process Optimization</h2>
+  <!-- TOP COMMAND BAR (48px SINGLE ROW) -->
+  <section class="panel topbar" id="header-panel">
+    <div class="topbar-left">
+      <div class="topbar-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h2 class="title" id="plant-main-title">Ashaka Kiln Digital Twin</h2>
         <p class="sub" id="plant-main-sub">13 existing DCS/historian sensors → Eqs. 3.13–3.17 thermodynamics → Dual RFR Twin (R² = 0.98) → NSGA-II setpoints (CPR ≥ 91.80 tph).</p>
       </div>
-      <div class="btn-group" id="view-switch">
-        <button class="pill-btn tour-cta-btn" id="start-tour-btn">🎓 Guided Tour</button>
-        <button class="pill-btn academic-cta-btn" id="academic-metrics-btn">📄 Academic Metrics</button>
-        <button class="pill-btn heat-cta-btn" id="heat-roi-btn">🔥 Heat Balance &amp; EU ETS ROI</button>
-        <button class="pill-btn historian-cta-btn" id="historian-replay-btn">📼 Historian Replay / CSV</button>
-        <button class="pill-btn audit-cta-btn" id="export-audit-btn">📥 Export Shift Audit</button>
-        <button class="pill-btn active" id="view-twin-btn" data-view="twin">Plant P&amp;ID</button>
-        <button class="pill-btn" id="view-compact-btn" data-view="compact">Flowchart</button>
-      </div>
-    </div>
-
-    <!-- DUAL OPERATING MODES & CLOSED-LOOP SIMULATOR BAR -->
-    <div class="auto-mode-bar" id="auto-mode-bar">
-      <div class="btn-group">
+      <div class="btn-group" id="auto-mode-bar">
         <div class="op-mode-switch" id="op-mode-switch" role="group" aria-label="Plant Operating Mode">
-          <button class="op-mode-btn active-auto-loop" id="mode-autonomous-btn">🤖 Autonomous AI Loop</button>
-          <button class="op-mode-btn" id="mode-manual-btn">🎛️ Manual What-If</button>
-        </div>
-        <div class="sup-mode-pill" id="supervisory-mode-switch" role="group" aria-label="APC Supervisory Mode">
-          <button class="sup-btn active-auto" id="mode-auto-btn" data-sup="auto">Supervisory: Closed-Loop Auto</button>
-          <button class="sup-btn" id="mode-advisory-btn" data-sup="advisory">Advisory: Operator Approve</button>
+          <button class="op-mode-btn active-auto-loop" id="mode-autonomous-btn">Autonomous</button>
+          <button class="op-mode-btn" id="mode-manual-btn">Manual</button>
         </div>
         <button class="pill-btn" id="auto-pause-btn">⏸ Pause</button>
-        <button class="inject-now-btn" id="auto-inject-btn">⚡ Inject Disturbance Now</button>
-      </div>
-      <div class="btn-group">
-        <button class="ai-compare-btn" id="ai-control-toggle-btn">Compare: AI Control ON ✅</button>
-        <span class="badge" id="auto-cycle-badge" style="color:#7dd3fc;">Cycle 1/4 · Steady Optimal</span>
+        <button class="inject-now-btn" id="auto-inject-btn">⚡ Inject Upset</button>
       </div>
     </div>
 
-    <div class="controls-strip">
-      <div class="btn-group">
-        <select class="plant-select" id="plant-profile-select" aria-label="Select Legacy Plant Retrofit Profile">
-          <option value="universal">Profile: Universal 4-Stage SP Kiln</option>
-          <option value="ashaka">Profile: Ashaka Gepol Kiln (Tables 4.1–4.2)</option>
-          <option value="long_dry">Profile: Legacy Long-Dry Kiln</option>
-        </select>
-        <button class="pill-btn" id="live-stream-btn"><span class="pulse-dot"></span>Historian Telemetry: OFF</button>
-        <button class="pill-btn" id="baseline-compare-btn">Compare vs. Baseline (91.80 tph | 1160.87 kWh/t)</button>
-        <span class="retrofit-tag hidden" id="retrofit-tag-badge">0 New Sensors · 13 Historian Tags · CPR ≥ 91.80 tph</span>
-      </div>
-      <div class="btn-group" id="regime-switch">
-        <span style="font-size:10px;font-weight:700;color:var(--muted-foreground,#94a3b8);">Regime:</span>
-        <button class="pill-btn" data-regime="Low Energy">Low Energy (Sol 1)</button>
-        <button class="pill-btn active" data-regime="Balanced">Balanced Best (Sol 25)</button>
-        <button class="pill-btn" data-regime="Low CO2">Low CO₂ (Sol 49)</button>
+    <div class="topbar-center">
+      <div class="regime-seg" id="regime-switch" role="group" aria-label="Optimization Regime">
+        <button class="pill-btn" data-regime="Low Energy">Low Energy</button>
+        <button class="pill-btn active" data-regime="Balanced">Balanced</button>
+        <button class="pill-btn" data-regime="Low CO2">Low CO₂</button>
+        <button class="pill-btn" id="baseline-compare-btn" title="Compare vs. Ashaka Plant Baseline (91.80 tph | 1160.87 kWh/t)">Baseline</button>
         <span class="badge hidden" id="custom-pareto-badge">Pareto #0</span>
       </div>
     </div>
 
-    <!-- Live Plant Impact Scoreboard -->
-    <div class="scoreboard" id="scoreboard">
-      <div class="kpi-card">
-        <div class="kpi-label">Specific Energy (f₁)</div>
-        <div class="kpi-val" id="kpi-energy">-- kWh/t</div>
-        <div class="kpi-sub" id="kpi-energy-delta">-- vs baseline</div>
+    <div class="topbar-right">
+      <button class="pill-btn tour-cta-btn" id="start-tour-btn">Guided Tour</button>
+
+      <div class="tools-menu-wrap" id="tools-menu-wrap">
+        <button class="tools-trigger-btn" id="tools-menu-btn" aria-expanded="false" aria-haspopup="true">Tools &amp; Reports ▾</button>
+        <div class="tools-popover hidden" id="tools-popover" role="menu">
+          <div>
+            <div class="tools-group-label">Analytics, Historian &amp; Export</div>
+            <div class="tools-action-grid">
+              <button class="pill-btn heat-cta-btn" id="heat-roi-btn">Heat Balance &amp; ROI</button>
+              <button class="pill-btn historian-cta-btn" id="historian-replay-btn">Historian / CSV</button>
+              <button class="pill-btn academic-cta-btn" id="academic-metrics-btn">Academic Metrics</button>
+              <button class="pill-btn audit-cta-btn" id="export-audit-btn">Export Shift Audit</button>
+            </div>
+          </div>
+
+          <div class="tools-divider"></div>
+
+          <div class="tools-stack">
+            <div class="tools-group-label" style="margin-bottom:0;">APC &amp; Plant Configuration</div>
+            <select class="plant-select" id="plant-profile-select" aria-label="Select Legacy Plant Retrofit Profile">
+              <option value="universal">Profile: Universal 4-Stage SP Kiln</option>
+              <option value="ashaka">Profile: Ashaka Gepol Kiln (Tables 4.1–4.2)</option>
+              <option value="long_dry">Profile: Legacy Long-Dry Kiln</option>
+            </select>
+            <div class="sup-mode-pill" id="supervisory-mode-switch" role="group" aria-label="APC Supervisory Mode">
+              <button class="sup-btn active-auto" id="mode-auto-btn" data-sup="auto">Closed-Loop Auto</button>
+              <button class="sup-btn" id="mode-advisory-btn" data-sup="advisory">Advisory Approve</button>
+            </div>
+            <button class="pill-btn" id="live-stream-btn"><span class="pulse-dot"></span>Historian Telemetry: OFF</button>
+            <button class="ai-compare-btn" id="ai-control-toggle-btn">Compare: AI Control ON ✅</button>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+              <span class="badge" id="auto-cycle-badge" style="color:#7dd3fc;">Cycle 1/4 · Steady Optimal</span>
+              <span class="retrofit-tag hidden" id="retrofit-tag-badge">0 New Sensors · 13 Historian Tags · CPR ≥ 91.80 tph</span>
+            </div>
+          </div>
+
+          <div class="tools-divider"></div>
+
+          <div>
+            <div class="tools-group-label">Architecture View</div>
+            <div class="btn-group" id="view-switch" style="width:100%;display:grid;grid-template-columns:1fr 1fr;">
+              <button class="pill-btn active" id="view-twin-btn" data-view="twin" style="justify-content:center;">Plant P&amp;ID</button>
+              <button class="pill-btn" id="view-compact-btn" data-view="compact" style="justify-content:center;">Flowchart</button>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-label">CO₂ Emissions (f₂)</div>
-        <div class="kpi-val" id="kpi-co2">-- kg/h</div>
-        <div class="kpi-sub" id="kpi-co2-delta">-- vs baseline</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Clinker Output (CPR)</div>
-        <div class="kpi-val" id="kpi-cpr">-- tph</div>
-        <div class="kpi-sub" id="kpi-cpr-delta">-- constraint g(x)</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Heat Eff. / O₂ Dev</div>
-        <div class="kpi-val" id="kpi-he">--</div>
-        <div class="kpi-sub" id="kpi-o2dev">|O₂ - 4.0%| = --</div>
-      </div>
+
+      <button class="rail-toggle-btn" id="rail-toggle-btn" title="Toggle Inspector Panel (Cinema Mode)">»</button>
     </div>
   </section>
 
-  <!-- VIEW 1: FULL INDUSTRIAL DIGITAL TWIN (SCADA + ML) -->
+  <!-- VIEW 1: FULL-VIEWPORT INDUSTRIAL DIGITAL TWIN COCKPIT -->
   <div id="twin-view">
-    <div class="twin-grid">
+    <div class="cockpit-shell" id="cockpit-shell">
 
-      <!-- ISA-18.2 SENSOR FAULT FAILSAFE INTERLOCK BANNER -->
-      <div class="isa-interlock-banner hidden" id="isa-interlock-banner" role="alert">
-        <div class="isa-interlock-text">
-          <span class="isa-badge">ISA-18.2 INTERLOCK</span>
-          <span id="isa-interlock-msg">🛡️ AI GUARDRAIL TRIPPED: Out-of-Distribution Sensor Fault → Safe Fallback to Manual DCS Control</span>
-        </div>
-        <button class="pill-btn isa-reset-btn" id="reset-interlock-btn">Reset Interlock</button>
-      </div>
+      <!-- LEFT STAGE: KPI RIBBON + HERO DIGITAL TWIN P&ID + COLLAPSIBLE TREND DOCK -->
+      <div class="stage-col">
 
-      <!-- ZONE A: HERO PLANT DIGITAL TWIN P&ID -->
-      <section class="panel" id="zone-a-panel">
-        <div class="head-row">
-          <div>
-            <h3 class="title" id="zone-a-title">1. Interactive Rotary Kiln &amp; Clinkerization Digital Twin P&amp;ID (Click Any Plant Unit or Sensor Tag)</h3>
-            <p class="sub" id="zone-a-sub">Select any equipment unit or sensor below to inspect how the Physics-Informed RFR + NSGA-II model optimizes that part using existing plant sensors.</p>
+        <!-- ISA-18.2 SENSOR FAULT FAILSAFE INTERLOCK BANNER (FLOATING OVERLAY) -->
+        <div class="isa-interlock-banner hidden" id="isa-interlock-banner" role="alert">
+          <div class="isa-interlock-text">
+            <span class="isa-badge">ISA-18.2 INTERLOCK</span>
+            <span id="isa-interlock-msg">🛡️ AI GUARDRAIL TRIPPED: Out-of-Distribution Sensor Fault → Safe Fallback to Manual DCS Control</span>
           </div>
-          <span class="zone-badge" id="mode-pill">NSGA-II CLOSED-LOOP</span>
+          <button class="pill-btn isa-reset-btn" id="reset-interlock-btn">Reset Interlock</button>
         </div>
 
-        <div class="unit-selector-strip" id="unit-selector-strip">
-          <span style="font-size:10px;font-weight:700;text-transform:uppercase;color:var(--muted-foreground,#94a3b8);margin-right:4px;">Select Plant Unit:</span>
-          <button class="unit-chip-btn" data-unit-jump="preheater">1. 4-Stage Preheater</button>
-          <button class="unit-chip-btn active" data-unit-jump="kiln">2. Rotary Kiln (72m×4m)</button>
-          <button class="unit-chip-btn" data-unit-jump="burner">3. Burner &amp; Fuel Lance</button>
-          <button class="unit-chip-btn" data-unit-jump="clinker">4. Clinker Sintering &amp; CPR Unit</button>
-          <button class="unit-chip-btn" data-unit-jump="coolers">5. Planetary Coolers &amp; Crusher</button>
-          <button class="unit-chip-btn" data-unit-jump="analyzer">6. Gas Analyzer (O₂)</button>
-          <button class="unit-chip-btn" data-unit-jump="idfan">7. ID Fan (Draft)</button>
-          <button class="unit-chip-btn" data-unit-jump="baghouse">8. GCT &amp; Baghouse</button>
-          <button class="unit-chip-btn" data-unit-jump="stack">9. Exhaust Stack (CO₂)</button>
+        <!-- SLIM BORDERLESS KPI TELEMETRY RIBBON (46px) -->
+        <div class="scoreboard kpi-ribbon" id="scoreboard">
+          <div class="kpi-card">
+            <div class="kpi-top-line">
+              <div class="kpi-label">Specific Energy (f₁)</div>
+              <div class="kpi-val" id="kpi-energy">-- kWh/t</div>
+            </div>
+            <div class="kpi-sub" id="kpi-energy-delta">-- vs baseline</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top-line">
+              <div class="kpi-label">Stack CO₂ (f₂)</div>
+              <div class="kpi-val" id="kpi-co2">-- kg/h</div>
+            </div>
+            <div class="kpi-sub" id="kpi-co2-delta">-- vs baseline</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top-line">
+              <div class="kpi-label">Clinker Output (CPR)</div>
+              <div class="kpi-val" id="kpi-cpr">-- tph</div>
+            </div>
+            <div class="kpi-sub" id="kpi-cpr-delta">-- constraint g(x)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top-line">
+              <div class="kpi-label">Heat Eff. / O₂ Dev</div>
+              <div class="kpi-val" id="kpi-he">--</div>
+            </div>
+            <div class="kpi-sub" id="kpi-o2dev">|O₂ - 4.0%| = --</div>
+          </div>
         </div>
 
-        <div class="scada-wrap">
-          <svg class="scada-svg" id="scada-svg" viewBox="0 0 760 520" xmlns="http://www.w3.org/2000/svg">
+        <!-- HERO DIGITAL TWIN P&ID STAGE (#scada-svg UNTOUCHED) -->
+        <section class="panel stage-pid-panel" id="zone-a-panel">
+          <div class="stage-float-bar">
+            <span class="stage-hint-pill">Click any kiln unit or sensor tag to inspect</span>
+            <span class="zone-badge" id="mode-pill">NSGA-II CLOSED-LOOP</span>
+          </div>
+
+          <div class="scada-wrap">
+            <svg class="scada-svg" id="scada-svg" viewBox="0 0 760 520" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <pattern id="scada-grid" width="24" height="24" patternUnits="userSpaceOnUse">
                 <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#132238" stroke-width="0.7" />
@@ -2623,262 +3317,320 @@
             <!-- PINNED CLICKABLE SCADA SENSOR BADGES WITH 15-PT SPARKLINES -->
             <g id="pinned-sensors-layer"></g>
           </svg>
-        </div>
-      </section>
-
-      <!-- LIVE PREDICTIVE HORIZON OSCILLOSCOPE (FULL-WIDTH DCS HISTORIAN TREND STRIP) -->
-      <section class="panel dcs-osc-panel" id="dcs-oscilloscope-panel">
-        <div class="dcs-osc-head">
-          <div class="dcs-osc-legend">
-            <strong style="font-size:11.5px;color:#f8fafc;">📈 Live DCS Telemetry &amp; RFR Predictive Horizon (60s → Now → T+3 min)</strong>
-            <span class="dcs-leg-item"><span class="dcs-line-swatch" style="background:#38bdf8;"></span>Energy (kWh/t)</span>
-            <span class="dcs-leg-item"><span class="dcs-line-swatch" style="background:#10b981;"></span>CO₂ (kg/h)</span>
-            <span class="dcs-leg-item"><span class="dcs-line-swatch" style="background:repeating-linear-gradient(90deg,#f59e0b 0 5px,transparent 5px 8px);"></span>RFR Forecast (T+3m)</span>
-            <span class="dcs-leg-item"><span class="dcs-line-swatch" style="background:repeating-linear-gradient(90deg,#f87171 0 3px,transparent 3px 6px);"></span>Uncontrolled Counterfactual</span>
-            <span class="dcs-leg-item"><span class="dcs-line-swatch" style="height:8px;background:rgba(16,185,129,0.32);border:1px solid #10b981;"></span>Avoided Energy &amp; CO₂ Saved by AI</span>
           </div>
-          <div class="btn-group">
-            <span class="dcs-early-warn hidden" id="dcs-early-warning-badge">⚠️ RFR FORECAST: Surge predicted</span>
-            <span class="dcs-avoided-pill hidden" id="dcs-avoided-badge">🛡️ Avoided: --</span>
-            <button class="pill-btn active" id="dcs-metric-dual-btn" data-dcs-metric="dual">Dual Curves</button>
-            <button class="pill-btn" id="dcs-metric-energy-btn" data-dcs-metric="energy">Energy</button>
-            <button class="pill-btn" id="dcs-metric-co2-btn" data-dcs-metric="co2">CO₂</button>
-          </div>
-        </div>
-        <svg class="dcs-osc-svg" id="dcs-oscilloscope-svg" viewBox="0 0 1200 132" xmlns="http://www.w3.org/2000/svg"></svg>
-        <div class="dcs-ticker-bar" id="dcs-status-ticker">
-          <span class="dcs-phase-pill p1" id="dcs-phase-pill">PHASE 1/4 · STEADY</span>
-          <span class="dcs-ticker-msg" id="dcs-ticker-msg">Autonomous AI Loop cruising near Balanced Solution 25 (1030.42 kWh/t | 920.42 kg/h CO₂ | 92.05 tph · g(x) ≤ 0 ✅).</span>
-        </div>
-      </section>
+        </section>
 
-      <section class="panel impact-strip hidden" id="impact-strip"></section>
+        <!-- FLOATING IMPACT NOTIFICATION STRIP (ZERO LAYOUT SHIFT) -->
+        <section class="panel impact-strip hidden" id="impact-strip"></section>
 
-      <!-- SIDE-BY-SIDE COMMAND DECK: LEFT = CONTROL ROOM CO-PILOT & SLIDERS | RIGHT = SELECTED UNIT DEEP-DIVE & IMPACT -->
-      <div class="workbench-split">
-      <!-- LEFT COLUMN: CONTROL ROOM CO-PILOT & COUPLED PROCESS SANDBOX -->
-      <section class="panel whatif-panel" id="whatif-panel">
-        <div class="whatif-head">
-          <div class="whatif-title-group">
-            <h3 class="title">🎛️ Control Room Co-Pilot &amp; Coupled Actuator Console</h3>
-            <span class="badge" id="whatif-mode-badge">Synced · Balanced</span>
-            <button class="pill-btn active" id="coupling-toggle-btn" title="When ON, tweaking any parameter automatically shifts physically correlated kiln variables (via empirical Jacobian &amp; Eqs. 3.13–3.17)">🔗 Physical Parameter Coupling: ON</button>
-            <button class="pill-btn active" id="copilot-toggle-btn" title="When ON, the NSGA-II Co-Pilot automatically trims secondary actuators in real time to protect Clinker Production Rate (CPR ≥ 91.80 tph) and combustion stoichiometry">🤖 NSGA-II Auto-Trim Co-Pilot: ON</button>
-            <button class="pill-btn" id="toggle-sliders-btn">Sliders ▴</button>
-            <button class="pill-btn" id="reset-whatif-btn">Reset to Preset</button>
-          </div>
-          <div class="btn-group">
-            <span class="slider-bounds" style="font-weight:700;">Disturbance:</span>
-            <button class="pill-btn disturb-btn" id="disturb-overburn" data-disturb="overburn">🔥 Over-Burning Surge</button>
-            <button class="pill-btn disturb-btn" id="disturb-draft" data-disturb="draft">💨 Draft / O₂ Drop</button>
-            <button class="pill-btn disturb-btn" id="disturb-cpr" data-disturb="cpr">⚠️ Clinker Drop (88.0 tph)</button>
-            <button class="pill-btn fault-btn" id="simulate-ood-btn">⚠️ Simulate Sensor Fault (OOD Trip)</button>
-            <button class="optimize-cta-btn" id="ai-optimize-btn">⚡ Auto-Balance with NSGA-II</button>
-          </div>
-        </div>
-        <!-- Live Priority-Driven Co-Pilot Reasoning Log -->
-        <div class="copilot-reasoning-box" id="copilot-reasoning-box">
-          <div class="copilot-reasoning-hdr">
-            <span id="copilot-priority-lbl">🤖 CO-PILOT PRIORITY: BALANCED PARETO (ENERGY + CO₂ + CPR FLOOR)</span>
-            <span id="copilot-status-pill">AUTO-TRIM ACTIVE</span>
-          </div>
-          <div id="copilot-reasoning-text">
-            Holding <strong>Kiln Sintering Temp ~1352.4°C</strong> and trimming <strong>ID Fan Air Flow</strong> + <strong>Fuel Valve</strong> so calcination and C₃S synthesis stay complete while cutting specific energy (-11.1%) and stack CO₂ (-5.5%) without breaching <strong>CPR ≥ 91.80 tph</strong>.
-          </div>
-        </div>
-        <div class="sliders-grid" id="whatif-sliders-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));"></div>
-
-        <!-- LIVE INTERACTIVE NSGA-II PARETO FRONT & GEN SLIDER DOCKED IN CONTROL ROOM -->
-        <div class="sub-panel" id="nsga2-panel" style="margin-top:10px;">
-          <div class="sub-head">
-            <h4 class="sub-title">🎯 NSGA-II Priority Frontier (Click Any Point to Dispatch Setpoints)</h4>
-            <span class="badge" id="pareto-point-badge">50 Optimal Pts</span>
-          </div>
-
-          <div class="pareto-toolbar">
-            <button class="pill-btn active" id="tradeoff-zones-btn">Show Non-Linear Trade-Off Zones</button>
-            <button class="pill-btn active" id="pareto-zoom-btn">Zoom: Pareto Front</button>
-          </div>
-
-          <svg class="pareto-svg" id="pareto-scatter-svg" viewBox="0 0 420 205" xmlns="http://www.w3.org/2000/svg"></svg>
-
-          <div class="slider-row">
-            <button class="pill-btn" id="play-evolution-btn">▶ Play Evolution (Gen 1 → 100)</button>
-            <span>NSGA-II Gen:</span>
-            <input type="range" id="gen-slider" min="0" max="17" value="17" />
-            <strong id="gen-label" style="min-width:54px;text-align:right;">Gen 100</strong>
-          </div>
-
-          <div class="evo-legend" id="evolution-legend"></div>
-          <div class="zone-callout-bar" id="zone-callout-bar"></div>
-
-          <div class="constraint-box" id="constraint-box">
-            <strong>Throughput Constraint:</strong> g(x) = 91.80 - CPR ≤ 0 · <span id="constraint-status">FEASIBLE ✅</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- RIGHT COLUMN: VIBRANT SELECTED UNIT DEEP-DIVE & MODEL IMPACT INSPECTOR -->
-      <div style="display:flex;flex-direction:column;gap:10px;min-width:0;">
-      <section class="panel" id="inspector-panel">
-    <div class="inspector-head">
-      <div>
-        <h3 class="title" id="ins-title">2. Selected Unit Model Impact · Rotary Kiln</h3>
-        <p class="sub" id="ins-subtitle">Shows how our RFR + NSGA-II model interacts with the selected component, its coupled sensors, and baseline vs. optimal setpoints.</p>
-      </div>
-      <div class="btn-group">
-        <button class="pill-btn" id="validation-table-btn">📊 Full Validation Table (Table 4.2)</button>
-        <span class="badge" id="ins-module">src/cement_opt/features/engineering.py</span>
-      </div>
-    </div>
-
-    <div class="inspector-grid">
-      <div class="info-box">
-        <div class="info-label">Physical Role &amp; Component Functionality</div>
-        <p class="info-text" id="ins-func"></p>
-      </div>
-      <div class="info-box">
-        <div class="info-label">Exact Equations &amp; Live State</div>
-        <p class="info-text" id="ins-eq-desc"></p>
-        <p class="code-line" id="ins-live-code"></p>
-      </div>
-    </div>
-
-    <div class="cmp-table-wrap">
-      <table class="cmp-table" id="ins-table">
-        <thead id="ins-table-head">
-          <tr>
-            <th>Parameter</th>
-            <th>Plant Baseline (Median)</th>
-            <th>Model Predicted</th>
-            <th>Active / NSGA-II Setpoint</th>
-            <th>Δ vs Baseline</th>
-          </tr>
-        </thead>
-        <tbody id="ins-table-body"></tbody>
-      </table>
-    </div>
-
-    <div class="streams-grid">
-      <div class="info-box">
-        <div class="info-label">Receives From (Upstream Streams)</div>
-        <div class="stream-list" id="ins-in-list"></div>
-      </div>
-      <div class="info-box">
-        <div class="info-label">Streams To (Downstream Components)</div>
-        <div class="stream-list" id="ins-out-list"></div>
-      </div>
-    </div>
-
-    <div class="goal-banner" id="ins-goal"></div>
-  </section>
-
-      <!-- ZONE B: GLASS-BOX ML SURROGATE & PHYSICS FORGE -->
-      <section class="panel" id="zone-b-panel">
-        <div class="head-row">
-          <div>
-            <h3 class="title">3. Physics-Informed RFR Surrogate &amp; Feature Forge</h3>
-            <p class="sub">Real-time Eqs. 3.13–3.17 &amp; trained Random Forest decision trees driving the selected unit.</p>
-          </div>
-          <span class="zone-badge">R² = 0.98 · 300 TREES</span>
-        </div>
-
-        <div class="zone-b-stack" style="margin-top:8px;">
-          <!-- PANEL 1: CHEMICAL ENGINEERING FEATURE FORGE -->
-          <div class="sub-panel forge-panel" id="forge-panel">
-            <div class="sub-head">
-              <h4 class="sub-title">1. Physics-Informed Feature Forge (Eqs. 3.13–3.17)</h4>
-              <span class="badge" id="forge-status">Live Thermo</span>
-            </div>
-            <div class="forge-grid">
-              <button class="forge-card" id="feat-tco2" data-comp="feat_tco2">
-                <div class="forge-top">
-                  <span class="forge-name">Theoretical CO₂ (Eq 3.13)</span>
-                  <span class="forge-val-wrap"><span class="forge-val" id="val-tco2">--</span><span class="forge-delta" id="delta-tco2">--</span></span>
-                </div>
-                <div class="forge-eq">RMC × CPR × 0.44</div>
-                <div class="bar-track"><div class="bar-fill" id="bar-tco2" style="width:50%;background:#10b981;"></div></div>
-              </button>
-              <button class="forge-card" id="feat-te" data-comp="feat_te">
-                <div class="forge-top">
-                  <span class="forge-name">Calcination Energy (Eq 3.14)</span>
-                  <span class="forge-val-wrap"><span class="forge-val" id="val-te">--</span><span class="forge-delta" id="delta-te">--</span></span>
-                </div>
-                <div class="forge-eq">0.278 × CPR × 1780 kJ/kg</div>
-                <div class="bar-track"><div class="bar-fill" id="bar-te" style="width:50%;background:#f59e0b;"></div></div>
-              </button>
-              <button class="forge-card" id="feat-he" data-comp="feat_he">
-                <div class="forge-top">
-                  <span class="forge-name">Heat Efficiency (Eq 3.16)</span>
-                  <span class="forge-val-wrap"><span class="forge-val" id="val-he">--</span><span class="forge-delta" id="delta-he">--</span></span>
-                </div>
-                <div class="forge-eq">T_E / Fuel_Consumption</div>
-                <div class="bar-track"><div class="bar-fill" id="bar-he" style="width:50%;background:#38bdf8;"></div></div>
-              </button>
-              <button class="forge-card" id="feat-o2dev" data-comp="feat_o2dev">
-                <div class="forge-top">
-                  <span class="forge-name">O₂ Stoich. Dev (Eq 3.17)</span>
-                  <span class="forge-val-wrap"><span class="forge-val" id="val-o2dev">--</span><span class="forge-delta" id="delta-o2dev">--</span></span>
-                </div>
-                <div class="forge-eq">|O₂ - 4.0%|</div>
-                <div class="bar-track"><div class="bar-fill" id="bar-o2dev" style="width:20%;background:#a855f7;"></div></div>
-              </button>
-            </div>
-          </div>
-
-          <!-- PANEL 2: DUAL RANDOM FOREST REGRESSOR TWIN -->
-          <div class="sub-panel" id="rf-twin-panel">
-            <div class="sub-head">
-              <h4 class="sub-title">2. Dual Random Forest Twin (Real Trained Trees)</h4>
+        <!-- COLLAPSIBLE BOTTOM TREND DOCK (36px LIVE TICKER -> EXPANDS TO DCS OSCILLOSCOPE) -->
+        <section class="panel dcs-osc-panel trend-dock" id="dcs-oscilloscope-panel">
+          <div class="trend-dock-drawer hidden" id="trend-dock-drawer">
+            <div class="dcs-osc-head">
+              <div class="dcs-osc-legend">
+                <strong style="font-size:11px;color:#f8fafc;">Live DCS Telemetry &amp; RFR Horizon (60s → T+3m)</strong>
+                <span class="dcs-leg-item"><span class="dcs-line-swatch" style="background:#38bdf8;"></span>Energy</span>
+                <span class="dcs-leg-item"><span class="dcs-line-swatch" style="background:#10b981;"></span>CO₂</span>
+                <span class="dcs-leg-item"><span class="dcs-line-swatch" style="background:repeating-linear-gradient(90deg,#f59e0b 0 5px,transparent 5px 8px);"></span>Forecast (T+3m)</span>
+                <span class="dcs-leg-item"><span class="dcs-line-swatch" style="background:repeating-linear-gradient(90deg,#f87171 0 3px,transparent 3px 6px);"></span>Counterfactual</span>
+                <span class="dcs-leg-item"><span class="dcs-line-swatch" style="height:8px;background:rgba(16,185,129,0.32);border:1px solid #10b981;"></span>Avoided by AI</span>
+              </div>
               <div class="btn-group">
-                <span class="confidence-pill" id="rf-confidence-pill">Confidence: --% | σ = ±--</span>
-                <button class="pill-btn active" data-rf="energy" id="rf-tab-energy">Energy RF</button>
-                <button class="pill-btn" data-rf="co2" id="rf-tab-co2">CO₂ RF</button>
+                <button class="pill-btn active" id="dcs-metric-dual-btn" data-dcs-metric="dual">Dual</button>
+                <button class="pill-btn" id="dcs-metric-energy-btn" data-dcs-metric="energy">Energy</button>
+                <button class="pill-btn" id="dcs-metric-co2-btn" data-dcs-metric="co2">CO₂</button>
               </div>
             </div>
-
-            <div class="ablation-row" id="ablation-row">
-              <button class="pill-btn active" id="ablation-toggle-btn">Physics Features Eqs. 3.13–3.17: ON ✅</button>
-              <span class="ablation-note" id="ablation-note">Full Physics RF · R² = --</span>
+            <svg class="dcs-osc-svg" id="dcs-oscilloscope-svg" viewBox="0 0 1200 132" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+          <div class="trend-dock-bar">
+            <div class="dcs-ticker-bar" id="dcs-status-ticker">
+              <span class="dcs-phase-pill p1" id="dcs-phase-pill">PHASE 1/4 · STEADY</span>
+              <span class="dcs-ticker-msg" id="dcs-ticker-msg">Autonomous AI Loop cruising near Balanced Solution 25 (1030.42 kWh/t | 920.42 kg/h CO₂ | 92.05 tph · g(x) ≤ 0 ✅).</span>
             </div>
-
-            <div class="rf-view-tabs" id="rf-view-tabs" role="tablist">
-              <button class="rf-view-tab-btn active" id="rf-view-trees-btn" data-rf-pane="trees" role="tab">Decision Trees</button>
-              <button class="rf-view-tab-btn" id="rf-view-imp-btn" data-rf-pane="imp" role="tab">Feature Importance</button>
-              <button class="rf-view-tab-btn" id="rf-view-shap-btn" data-rf-pane="shap" role="tab">🔍 Local SHAP Waterfall</button>
+            <div class="btn-group" style="flex:0 0 auto;">
+              <span class="dcs-early-warn hidden" id="dcs-early-warning-badge">⚠️ Surge predicted</span>
+              <span class="dcs-avoided-pill hidden" id="dcs-avoided-badge">Avoided: --</span>
+              <button class="trend-toggle-btn" id="trend-dock-toggle-btn" aria-expanded="false">▲ Live Trend</button>
             </div>
+          </div>
+        </section>
+      </div>
 
-            <div id="rf-pane-trees">
-              <svg class="rf-svg" id="rf-trees-svg" viewBox="0 0 420 144" xmlns="http://www.w3.org/2000/svg"></svg>
+      <!-- RIGHT CONTEXTUAL INSPECTOR RAIL (4 MUTUALLY-EXCLUSIVE SINGLE-FOCUS TABS) -->
+      <aside class="inspector-rail" id="inspector-rail" aria-label="Contextual Digital Twin Inspector">
+        <div class="rail-tab-bar">
+          <div class="rail-tabs-group" id="rail-tabs-group" role="tablist">
+            <button class="rail-tab-btn active" id="rail-tab-controls" data-rail-tab="controls" role="tab" aria-selected="true">Controls</button>
+            <button class="rail-tab-btn" id="rail-tab-pareto" data-rail-tab="pareto" role="tab" aria-selected="false">Pareto</button>
+            <button class="rail-tab-btn" id="rail-tab-ai" data-rail-tab="ai" role="tab" aria-selected="false">AI Engine</button>
+            <button class="rail-tab-btn" id="rail-tab-unit" data-rail-tab="unit" role="tab" aria-selected="false">Unit</button>
+          </div>
+        </div>
 
-              <div class="oscilloscope-wrap" id="oscilloscope-wrap">
-                <div class="oscilloscope-head">
-                  <span>📈 Predictive Horizon Oscilloscope (T−4m → Now → T+3m · 95% CI ±1.96σ)</span>
-                  <span id="osc-ci-readout" style="color:#7dd3fc;">95% CI: [-- – --]</span>
+        <div class="rail-body" id="rail-body">
+
+          <!-- RAIL TAB 1: CONTROLS & DISTURBANCE SANDBOX -->
+          <div class="rail-pane" id="rail-pane-controls" role="tabpanel">
+            <section class="panel whatif-panel" id="whatif-panel">
+              <div class="whatif-head">
+                <div class="whatif-title-group">
+                  <h3 class="title">Control Room Co-Pilot</h3>
+                  <span class="badge" id="whatif-mode-badge">Synced · Balanced</span>
                 </div>
-                <svg class="oscilloscope-svg" id="horizon-oscilloscope-svg" viewBox="0 0 420 92" xmlns="http://www.w3.org/2000/svg"></svg>
+
+                <!-- Live Co-Pilot Reasoning -->
+                <div class="copilot-reasoning-box" id="copilot-reasoning-box" style="margin-top:0;">
+                  <div class="copilot-reasoning-hdr">
+                    <span id="copilot-priority-lbl">CO-PILOT PRIORITY: BALANCED PARETO</span>
+                    <span id="copilot-status-pill">AUTO-TRIM ACTIVE</span>
+                  </div>
+                  <div id="copilot-reasoning-text">
+                    Holding <strong>Kiln Sintering Temp ~1352.4°C</strong> and trimming <strong>ID Fan Air Flow</strong> + <strong>Fuel Valve</strong> while keeping <strong>CPR ≥ 91.80 tph</strong>.
+                  </div>
+                </div>
+
+                <!-- Primary Action CTA -->
+                <button class="optimize-cta-btn" id="ai-optimize-btn">⚡ Auto-Balance with NSGA-II</button>
+
+                <!-- Disturbance & Fault Test Bench -->
+                <div>
+                  <div class="tools-group-label">Simulate Kiln Disturbances &amp; Faults</div>
+                  <div class="disturb-row">
+                    <button class="pill-btn disturb-btn" id="disturb-overburn" data-disturb="overburn">Over-Burning Surge</button>
+                    <button class="pill-btn disturb-btn" id="disturb-draft" data-disturb="draft">Draft / O₂ Drop</button>
+                    <button class="pill-btn disturb-btn" id="disturb-cpr" data-disturb="cpr">Clinker Drop (88 tph)</button>
+                    <button class="pill-btn fault-btn" id="simulate-ood-btn">Simulate Sensor Fault (OOD Trip)</button>
+                  </div>
+                </div>
+
+                <!-- Coupling & Slider Toggles -->
+                <div class="btn-group" style="justify-content:space-between;">
+                  <button class="pill-btn active" id="coupling-toggle-btn" title="Shifts physically correlated kiln variables via empirical Jacobian &amp; Eqs. 3.13–3.17">Coupling: ON</button>
+                  <button class="pill-btn active" id="copilot-toggle-btn" title="Auto-trims secondary actuators to protect CPR ≥ 91.80 tph">Auto-Trim: ON</button>
+                </div>
+                <div class="btn-group" style="justify-content:space-between;">
+                  <button class="pill-btn" id="toggle-sliders-btn">Sliders ▾</button>
+                  <button class="pill-btn" id="reset-whatif-btn">Reset to Preset</button>
+                </div>
               </div>
-            </div>
 
-            <div id="rf-pane-imp" class="hidden">
-              <div class="imp-list" id="rf-imp-bars"></div>
-              <div class="bench-strip" id="rf-benchmarks"></div>
-            </div>
+              <div class="sliders-grid" id="whatif-sliders-grid"></div>
+            </section>
+          </div>
 
-            <div id="rf-pane-shap" class="hidden">
-              <div class="rf-shap-wrap">
-                <svg class="rf-shap-svg" id="rf-shap-svg" viewBox="0 0 420 228" xmlns="http://www.w3.org/2000/svg"></svg>
-                <div class="shap-footer" id="rf-shap-footer">
-                  <span id="shap-summary-lbl">Base → Live Attribution</span>
-                  <span style="color:#94a3b8;">Amber/Rose: Worsens · Emerald: Saves</span>
-                </div>
+          <!-- RAIL TAB 2: NSGA-II PARETO OPTIMIZER -->
+          <div class="rail-pane hidden" id="rail-pane-pareto" role="tabpanel">
+            <div class="sub-panel" id="nsga2-panel">
+              <div class="sub-head">
+                <h4 class="sub-title">NSGA-II Priority Frontier</h4>
+                <span class="badge" id="pareto-point-badge">50 Optimal Pts</span>
+              </div>
+
+              <div class="pareto-toolbar">
+                <button class="pill-btn active" id="tradeoff-zones-btn">Trade-Off Zones</button>
+                <button class="pill-btn active" id="pareto-zoom-btn">Zoom: Pareto Front</button>
+              </div>
+
+              <svg class="pareto-svg" id="pareto-scatter-svg" viewBox="0 0 420 205" xmlns="http://www.w3.org/2000/svg"></svg>
+
+              <div class="slider-row">
+                <button class="pill-btn" id="play-evolution-btn">▶ Play Evolution (Gen 1 → 100)</button>
+                <span>Gen:</span>
+                <input type="range" id="gen-slider" min="0" max="17" value="17" />
+                <strong id="gen-label" style="min-width:48px;text-align:right;">Gen 100</strong>
+              </div>
+
+              <div class="evo-legend" id="evolution-legend"></div>
+              <div class="zone-callout-bar" id="zone-callout-bar"></div>
+
+              <div class="constraint-box" id="constraint-box">
+                <strong>Throughput Constraint:</strong> g(x) = 91.80 - CPR ≤ 0 · <span id="constraint-status">FEASIBLE ✅</span>
               </div>
             </div>
           </div>
+
+          <!-- RAIL TAB 3: GLASS-BOX AI ENGINE (PHYSICS FORGE + DUAL RF TWIN & SHAP) -->
+          <div class="rail-pane hidden" id="rail-pane-ai" role="tabpanel">
+            <section class="panel" id="zone-b-panel">
+              <div class="rail-section-head">
+                <div>
+                  <h3 class="title">Physics-Informed RFR Surrogate</h3>
+                  <p class="sub">Eqs. 3.13–3.17 thermodynamics &amp; 300-tree ensemble</p>
+                </div>
+                <span class="zone-badge">R² = 0.98</span>
+              </div>
+
+              <div class="zone-b-stack">
+                <!-- PANEL 1: CHEMICAL ENGINEERING FEATURE FORGE -->
+                <div class="sub-panel forge-panel" id="forge-panel">
+                  <div class="sub-head">
+                    <h4 class="sub-title">Feature Forge (Eqs. 3.13–3.17)</h4>
+                    <span class="badge" id="forge-status">Live Thermo</span>
+                  </div>
+                  <div class="forge-grid">
+                    <button class="forge-card" id="feat-tco2" data-comp="feat_tco2">
+                      <div class="forge-top">
+                        <span class="forge-name">Theoretical CO₂</span>
+                        <span class="forge-val-wrap"><span class="forge-val" id="val-tco2">--</span><span class="forge-delta" id="delta-tco2">--</span></span>
+                      </div>
+                      <div class="forge-eq">RMC × CPR × 0.44</div>
+                      <div class="bar-track"><div class="bar-fill" id="bar-tco2" style="width:50%;background:#10b981;"></div></div>
+                    </button>
+                    <button class="forge-card" id="feat-te" data-comp="feat_te">
+                      <div class="forge-top">
+                        <span class="forge-name">Calcination Energy</span>
+                        <span class="forge-val-wrap"><span class="forge-val" id="val-te">--</span><span class="forge-delta" id="delta-te">--</span></span>
+                      </div>
+                      <div class="forge-eq">0.278 × CPR × 1780</div>
+                      <div class="bar-track"><div class="bar-fill" id="bar-te" style="width:50%;background:#f59e0b;"></div></div>
+                    </button>
+                    <button class="forge-card" id="feat-he" data-comp="feat_he">
+                      <div class="forge-top">
+                        <span class="forge-name">Heat Efficiency</span>
+                        <span class="forge-val-wrap"><span class="forge-val" id="val-he">--</span><span class="forge-delta" id="delta-he">--</span></span>
+                      </div>
+                      <div class="forge-eq">T_E / Fuel_Rate</div>
+                      <div class="bar-track"><div class="bar-fill" id="bar-he" style="width:50%;background:#38bdf8;"></div></div>
+                    </button>
+                    <button class="forge-card" id="feat-o2dev" data-comp="feat_o2dev">
+                      <div class="forge-top">
+                        <span class="forge-name">O₂ Stoich. Dev</span>
+                        <span class="forge-val-wrap"><span class="forge-val" id="val-o2dev">--</span><span class="forge-delta" id="delta-o2dev">--</span></span>
+                      </div>
+                      <div class="forge-eq">|O₂ - 4.0%|</div>
+                      <div class="bar-track"><div class="bar-fill" id="bar-o2dev" style="width:20%;background:#a855f7;"></div></div>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- PANEL 2: DUAL RANDOM FOREST REGRESSOR TWIN -->
+                <div class="sub-panel" id="rf-twin-panel">
+                  <div class="sub-head">
+                    <h4 class="sub-title">Dual Random Forest Twin</h4>
+                    <div class="btn-group">
+                      <button class="pill-btn active" data-rf="energy" id="rf-tab-energy">Energy RF</button>
+                      <button class="pill-btn" data-rf="co2" id="rf-tab-co2">CO₂ RF</button>
+                    </div>
+                  </div>
+                  <div style="margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+                    <span class="confidence-pill" id="rf-confidence-pill">Confidence: --% | σ = ±--</span>
+                    <span class="ablation-note" id="ablation-note">Full Physics RF · R² = --</span>
+                  </div>
+
+                  <div class="ablation-row" id="ablation-row">
+                    <button class="pill-btn active" id="ablation-toggle-btn" style="width:100%;justify-content:center;">Physics Features Eqs. 3.13–3.17: ON ✅</button>
+                  </div>
+
+                  <div class="rf-view-tabs" id="rf-view-tabs" role="tablist">
+                    <button class="rf-view-tab-btn active" id="rf-view-trees-btn" data-rf-pane="trees" role="tab">Decision Trees</button>
+                    <button class="rf-view-tab-btn" id="rf-view-imp-btn" data-rf-pane="imp" role="tab">Importance</button>
+                    <button class="rf-view-tab-btn" id="rf-view-shap-btn" data-rf-pane="shap" role="tab">Local SHAP</button>
+                  </div>
+
+                  <div id="rf-pane-trees">
+                    <svg class="rf-svg" id="rf-trees-svg" viewBox="0 0 420 144" xmlns="http://www.w3.org/2000/svg"></svg>
+
+                    <div class="oscilloscope-wrap" id="oscilloscope-wrap">
+                      <div class="oscilloscope-head">
+                        <span>Horizon 95% CI (±1.96σ)</span>
+                        <span id="osc-ci-readout" style="color:#7dd3fc;">95% CI: [-- – --]</span>
+                      </div>
+                      <svg class="oscilloscope-svg" id="horizon-oscilloscope-svg" viewBox="0 0 420 92" xmlns="http://www.w3.org/2000/svg"></svg>
+                    </div>
+                  </div>
+
+                  <div id="rf-pane-imp" class="hidden">
+                    <div class="imp-list" id="rf-imp-bars"></div>
+                    <div class="bench-strip" id="rf-benchmarks"></div>
+                  </div>
+
+                  <div id="rf-pane-shap" class="hidden">
+                    <div class="rf-shap-wrap">
+                      <svg class="rf-shap-svg" id="rf-shap-svg" viewBox="0 0 420 228" xmlns="http://www.w3.org/2000/svg"></svg>
+                      <div class="shap-footer" id="rf-shap-footer">
+                        <span id="shap-summary-lbl">Base → Live Attribution</span>
+                        <span style="color:#94a3b8;">Amber: Worsens · Emerald: Saves</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- RAIL TAB 4: SELECTED UNIT DEEP-DIVE INSPECTOR -->
+          <div class="rail-pane hidden" id="rail-pane-unit" role="tabpanel">
+            <section class="panel" id="inspector-panel">
+              <div class="rail-section-head">
+                <div>
+                  <h3 class="title" id="ins-title">Rotary Kiln</h3>
+                  <p class="sub" id="ins-subtitle">Coupled sensors &amp; baseline vs. optimal setpoints</p>
+                </div>
+              </div>
+
+              <div class="rail-unit-bar" id="unit-selector-strip">
+                <button class="unit-chip-btn" data-unit-jump="preheater">Preheater</button>
+                <button class="unit-chip-btn active" data-unit-jump="kiln">Kiln</button>
+                <button class="unit-chip-btn" data-unit-jump="burner">Burner</button>
+                <button class="unit-chip-btn" data-unit-jump="clinker">Clinker</button>
+                <button class="unit-chip-btn" data-unit-jump="coolers">Coolers</button>
+                <button class="unit-chip-btn" data-unit-jump="analyzer">O₂ Analyzer</button>
+                <button class="unit-chip-btn" data-unit-jump="idfan">ID Fan</button>
+                <button class="unit-chip-btn" data-unit-jump="baghouse">Baghouse</button>
+                <button class="unit-chip-btn" data-unit-jump="stack">Stack</button>
+              </div>
+
+              <div class="btn-group" style="margin-bottom:8px;justify-content:space-between;">
+                <button class="pill-btn" id="validation-table-btn">Validation Table (4.2)</button>
+                <span class="badge" id="ins-module" style="max-width:200px;overflow:hidden;text-overflow:ellipsis;">engineering.py</span>
+              </div>
+
+              <div class="inspector-grid">
+                <div class="info-box">
+                  <div class="info-label">Physical Role &amp; Functionality</div>
+                  <p class="info-text" id="ins-func"></p>
+                </div>
+                <div class="info-box">
+                  <div class="info-label">Equations &amp; Live State</div>
+                  <p class="info-text" id="ins-eq-desc"></p>
+                  <p class="code-line" id="ins-live-code"></p>
+                </div>
+              </div>
+
+              <div class="cmp-table-wrap">
+                <table class="cmp-table" id="ins-table">
+                  <thead id="ins-table-head">
+                    <tr>
+                      <th>Parameter</th>
+                      <th>Baseline</th>
+                      <th>Predicted</th>
+                      <th>Setpoint</th>
+                      <th>Δ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ins-table-body"></tbody>
+                </table>
+              </div>
+
+              <div class="streams-grid">
+                <div class="info-box">
+                  <div class="info-label">Upstream Streams</div>
+                  <div class="stream-list" id="ins-in-list"></div>
+                </div>
+                <div class="info-box">
+                  <div class="info-label">Downstream Streams</div>
+                  <div class="stream-list" id="ins-out-list"></div>
+                </div>
+              </div>
+
+              <div class="goal-banner" id="ins-goal"></div>
+            </section>
+          </div>
+
         </div>
-      </section>
-      </div>
-      </div>
+      </aside>
+
     </div>
   </div>
 
@@ -3264,7 +4016,60 @@ let optAnimFrame = null;
 
 // Prompt 6 State: Local SHAP Waterfall, Historian Replay / CSV, OPC-UA & Session Audit Log
 let activeRfPane = "trees";
+let activeRailTab = "controls";
+let railCollapsed = false;
+let trendDockExpanded = false;
+let toolsPopoverOpen = false;
 let historianModalOpen = false;
+
+function setRailCollapsed(collapsed) {
+  railCollapsed = Boolean(collapsed);
+  const shell = document.getElementById("cockpit-shell");
+  if (shell) shell.classList.toggle("rail-collapsed", railCollapsed);
+  const btn = document.getElementById("rail-toggle-btn");
+  if (btn) {
+    btn.textContent = railCollapsed ? "«" : "»";
+    btn.title = railCollapsed ? "Show Inspector Panel" : "Hide Inspector Panel (Cinema Mode)";
+  }
+}
+
+function setRailTab(tabName, ensureOpen = true) {
+  const valid = ["controls", "pareto", "ai", "unit"];
+  activeRailTab = valid.includes(tabName) ? tabName : "controls";
+  if (ensureOpen && railCollapsed) setRailCollapsed(false);
+  document.querySelectorAll("#rail-tabs-group .rail-tab-btn").forEach(btn => {
+    const isAct = btn.getAttribute("data-rail-tab") === activeRailTab;
+    btn.classList.toggle("active", isAct);
+    btn.setAttribute("aria-selected", isAct ? "true" : "false");
+  });
+  valid.forEach(t => {
+    const pane = document.getElementById(`rail-pane-${t}`);
+    if (pane) pane.classList.toggle("hidden", t !== activeRailTab);
+  });
+}
+
+function setTrendDockExpanded(expanded) {
+  trendDockExpanded = Boolean(expanded);
+  const drawer = document.getElementById("trend-dock-drawer");
+  const btn = document.getElementById("trend-dock-toggle-btn");
+  if (drawer) drawer.classList.toggle("hidden", !trendDockExpanded);
+  if (btn) {
+    btn.classList.toggle("active", trendDockExpanded);
+    btn.setAttribute("aria-expanded", trendDockExpanded ? "true" : "false");
+    btn.textContent = trendDockExpanded ? "▼ Hide Trend" : "▲ Live Trend";
+  }
+}
+
+function setToolsPopoverOpen(open) {
+  toolsPopoverOpen = Boolean(open);
+  const pop = document.getElementById("tools-popover");
+  const btn = document.getElementById("tools-menu-btn");
+  if (pop) pop.classList.toggle("hidden", !toolsPopoverOpen);
+  if (btn) {
+    btn.classList.toggle("active", toolsPopoverOpen);
+    btn.setAttribute("aria-expanded", toolsPopoverOpen ? "true" : "false");
+  }
+}
 let auditModalOpen = false;
 let opcuaExpanded = true;
 let shiftReplayTimer = null;
@@ -4374,8 +5179,13 @@ function renderScada(snap) {
   layer.querySelectorAll(".sensor-tag").forEach(el => {
     el.addEventListener("click", () => {
       selectedUnit = el.getAttribute("data-comp");
-      updateAll();
-      focusSliderForSensor(selectedUnit);
+      if (activeRailTab === "controls" && !railCollapsed) {
+        updateAll();
+        focusSliderForSensor(selectedUnit);
+      } else {
+        setRailTab("unit", true);
+        updateAll();
+      }
     });
   });
 
@@ -6934,7 +7744,7 @@ function updateControls() {
   const tourBtn = document.getElementById("start-tour-btn");
   if (tourBtn) {
     tourBtn.classList.toggle("active", tourActive);
-    tourBtn.textContent = tourActive ? `🎓 Tour Active (Stop ${tourStepIdx + 1}/6)` : "🎓 Guided Tour";
+    tourBtn.textContent = tourActive ? `Tour (${tourStepIdx + 1}/6)` : "Guided Tour";
   }
   const apBtn = document.getElementById("tour-autoplay-btn");
   const apBadge = document.getElementById("tour-autoplay-badge");
@@ -6950,14 +7760,14 @@ function updateControls() {
   const cplBtn = document.getElementById("coupling-toggle-btn");
   if (cplBtn) {
     cplBtn.classList.toggle("active", physicalCouplingOn);
-    cplBtn.textContent = `🔗 Physical Parameter Coupling: ${physicalCouplingOn ? "ON" : "OFF"}`;
+    cplBtn.textContent = `Coupling: ${physicalCouplingOn ? "ON" : "OFF"}`;
   }
   const copBtn = document.getElementById("copilot-toggle-btn");
   if (copBtn) {
     copBtn.classList.toggle("active", copilotAutoTrimOn);
     copBtn.classList.toggle("locked-out", oodFaultActive);
     copBtn.disabled = oodFaultActive;
-    copBtn.textContent = `🤖 NSGA-II Auto-Trim Co-Pilot: ${copilotAutoTrimOn ? "ON" : "OFF"}`;
+    copBtn.textContent = `Auto-Trim: ${copilotAutoTrimOn ? "ON" : "OFF"}`;
   }
   document.querySelectorAll("#unit-selector-strip .unit-chip-btn").forEach(btn => {
     btn.classList.toggle("active", btn.getAttribute("data-unit-jump") === selectedUnit);
@@ -7355,9 +8165,11 @@ function applyTourSpotlights(spotlightIds, unitIds = [], scrollId = null) {
     const uEl = document.getElementById(uid);
     if (uEl) uEl.classList.add("tour-unit-hi");
   });
-  const scrollTarget = document.getElementById(scrollId || spotlightIds[0]);
-  if (scrollTarget && typeof scrollTarget.scrollIntoView === "function") {
-    scrollTarget.scrollIntoView({ behavior: "smooth", block: "center" });
+  if (typeof window !== "undefined" && window.innerWidth <= 1080) {
+    const scrollTarget = document.getElementById(scrollId || spotlightIds[0]);
+    if (scrollTarget && typeof scrollTarget.scrollIntoView === "function") {
+      scrollTarget.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
   }
 }
 
@@ -7368,6 +8180,9 @@ const TOUR_STOPS = [
     action: "Action: Loaded Ashaka Plant Baseline & spotlighted 4-Stage Preheater, Rotary Kiln & Exhaust Stack.",
     run: () => {
       activeView = "twin";
+      setToolsPopoverOpen(false);
+      setTrendDockExpanded(false);
+      setRailTab("unit", true);
       stopAutonomousLoop();
       autonomousMode = false;
       autonomousPaused = false;
@@ -7394,9 +8209,12 @@ const TOUR_STOPS = [
   {
     title: "Stop 2 — Physics-Informed Feature Synthesis",
     body: "Raw DCS sensor streams are transformed using chemical engineering first principles before reaching ML: Theoretical CO₂ (0.44 CaCO₃ stoichiometry), Calcination Enthalpy (1.765 MJ/kg), Kiln Heat Efficiency (T_E / Fuel), and Stoichiometric O₂ Deviation (|O₂ − 4.0%|), guaranteeing mass and energy balance consistency.",
-    action: "Action: Spotlighting Chamber 1 & flashing Eqs. 3.13–3.17 thermodynamic calculators live.",
+    action: "Action: Opened AI Engine tab & flashing Eqs. 3.13–3.17 thermodynamic calculators live beside the kiln.",
     run: () => {
       activeView = "twin";
+      setToolsPopoverOpen(false);
+      setTrendDockExpanded(false);
+      setRailTab("ai", true);
       stopAutonomousLoop();
       autonomousMode = false;
       autonomousPaused = false;
@@ -7436,9 +8254,12 @@ const TOUR_STOPS = [
   {
     title: "Stop 3 — Predictive Early-Warning Engine (RFR Twin)",
     body: "A live kiln thermal disturbance is triggered so you can watch the Dual Random Forest Regressor (R² = 0.98) detect incipient sensor drift along active tree split paths and forecast the impending Energy & CO₂ surge on the dashed T+3 min oscilloscope horizon BEFORE it peaks at the exhaust stack.",
-    action: "Action: Triggered live kiln upset in Phase 2 Early Warning & spotlighted Chamber 2 + DCS Oscilloscope.",
+    action: "Action: Triggered live kiln upset in Phase 2 Early Warning & expanded DCS Oscilloscope + AI Engine.",
     run: () => {
       activeView = "twin";
+      setToolsPopoverOpen(false);
+      setTrendDockExpanded(true);
+      setRailTab("ai", true);
       stopEvolutionPlay();
       stopLiveStream();
       showValidationTable = false;
@@ -7469,9 +8290,12 @@ const TOUR_STOPS = [
   {
     title: "Stop 4 — Constrained NSGA-II Multi-Objective Optimization",
     body: "NSGA-II sweeps 50 operating candidates across 100 generations to minimize Specific Energy f₁ and CO₂ Emissions f₂ simultaneously, while strictly enforcing the hard throughput constraint g(x) = CuPR − x_CPR ≤ 0 (≥ 91.80 tph) so the optimizer cannot cheat by cutting clinker production.",
-    action: "Action: Running fast NSGA-II Gen 1 → Gen 100 evolutionary sweep with g(x) ≤ 0 enforced.",
+    action: "Action: Running fast NSGA-II Gen 1 → Gen 100 evolutionary sweep in the Pareto tab with g(x) ≤ 0 enforced.",
     run: () => {
       activeView = "twin";
+      setToolsPopoverOpen(false);
+      setTrendDockExpanded(false);
+      setRailTab("pareto", true);
       stopAutonomousLoop();
       autonomousMode = false;
       autonomousPaused = false;
@@ -7494,9 +8318,12 @@ const TOUR_STOPS = [
   {
     title: "Stop 5 — The Key Thermodynamic Discovery (Sol 1 → 25 → 49)",
     body: "Section 4.2.1 reveals a counter-intuitive physical insight: Low-CO₂ Solution 49 achieves the lowest hourly emissions (913.51 kg/h) at higher throughput (89.95 tph) and a 12°C lower sintering temperature (1353.31°C) by diluting fixed kiln shell radiative heat losses.",
-    action: "Action: Cycling Solution 1 (Low Energy) → Solution 25 (Balanced) → Solution 49 (Low CO₂).",
+    action: "Action: Cycling Solution 1 (Low Energy) → Solution 25 (Balanced) → Solution 49 (Low CO₂) beside the live kiln.",
     run: () => {
       activeView = "twin";
+      setToolsPopoverOpen(false);
+      setTrendDockExpanded(false);
+      setRailTab("pareto", true);
       stopAutonomousLoop();
       autonomousMode = false;
       autonomousPaused = false;
@@ -7535,6 +8362,9 @@ const TOUR_STOPS = [
     action: "Action: Fired 4-actuator closed-loop control pulses & displayed verified plant impact summary.",
     run: () => {
       activeView = "twin";
+      setToolsPopoverOpen(false);
+      setTrendDockExpanded(false);
+      setRailTab("controls", true);
       stopAutonomousLoop();
       autonomousMode = false;
       autonomousPaused = false;
@@ -9602,6 +10432,7 @@ document.querySelectorAll("#scada-svg .scada-unit").forEach(u => {
   u.addEventListener("click", () => {
     showValidationTable = false;
     selectedUnit = u.getAttribute("data-comp");
+    setRailTab("unit", true);
     updateAll();
   });
 });
@@ -9610,6 +10441,7 @@ document.querySelectorAll("#scada-svg .actuator-node").forEach(a => {
   a.addEventListener("click", () => {
     showValidationTable = false;
     selectedUnit = a.getAttribute("data-comp");
+    setRailTab("unit", true);
     updateAll();
   });
 });
@@ -9664,6 +10496,7 @@ document.getElementById("validation-table-btn").addEventListener("click", () => 
 });
 
 document.getElementById("start-tour-btn").addEventListener("click", () => {
+  setToolsPopoverOpen(false);
   if (tourActive) {
     exitTour();
   } else {
@@ -9716,6 +10549,59 @@ document.getElementById("show-all-btn").addEventListener("click", () => {
   updateAll();
 });
 
+// Cockpit Shell Controls: Right Rail Tabs, Cinema Collapse, Bottom Trend Dock & Tools Popover
+document.querySelectorAll("#rail-tabs-group .rail-tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    setRailTab(btn.getAttribute("data-rail-tab") || "controls", true);
+    updateAll();
+  });
+});
+
+const railToggleBtn = document.getElementById("rail-toggle-btn");
+if (railToggleBtn) {
+  railToggleBtn.addEventListener("click", () => {
+    setRailCollapsed(!railCollapsed);
+  });
+}
+
+const trendDockToggleBtn = document.getElementById("trend-dock-toggle-btn");
+if (trendDockToggleBtn) {
+  trendDockToggleBtn.addEventListener("click", () => {
+    setTrendDockExpanded(!trendDockExpanded);
+    if (trendDockExpanded) renderDcsOscilloscope(getLiveSnapshot());
+  });
+}
+
+const toolsMenuBtn = document.getElementById("tools-menu-btn");
+const toolsMenuWrap = document.getElementById("tools-menu-wrap");
+if (toolsMenuBtn) {
+  toolsMenuBtn.addEventListener("click", e => {
+    if (e && typeof e.stopPropagation === "function") e.stopPropagation();
+    setToolsPopoverOpen(!toolsPopoverOpen);
+  });
+}
+["heat-roi-btn", "historian-replay-btn", "academic-metrics-btn", "export-audit-btn", "view-twin-btn", "view-compact-btn"].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener("click", () => setToolsPopoverOpen(false));
+});
+const manualTopBtn = document.getElementById("mode-manual-btn");
+if (manualTopBtn) {
+  manualTopBtn.addEventListener("click", () => setRailTab("controls", true));
+}
+document.addEventListener("click", e => {
+  if (toolsPopoverOpen && toolsMenuWrap && e && e.target && typeof toolsMenuWrap.contains === "function" && !toolsMenuWrap.contains(e.target)) {
+    setToolsPopoverOpen(false);
+  }
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && toolsPopoverOpen) {
+    setToolsPopoverOpen(false);
+  }
+});
+
+setRailTab("controls", false);
+setTrendDockExpanded(false);
+setToolsPopoverOpen(false);
 startAutonomousLoop(true);
 </script>
 </body>

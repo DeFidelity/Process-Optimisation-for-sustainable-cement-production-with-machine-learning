@@ -183,5 +183,15 @@ def test_extended_visualizations_and_dashboard(tmp_path: Path) -> None:
     assert "audit-modal-backdrop" in arch_text
     assert "print-audit-sheet" in arch_text
     assert "exportShiftAuditReport" in arch_text
+    assert "cockpit-shell" in arch_text
+    assert "inspector-rail" in arch_text
+    assert "rail-tabs-group" in arch_text
+    assert "rail-toggle-btn" in arch_text
+    assert "trend-dock-toggle-btn" in arch_text
+    assert "tools-menu-btn" in arch_text
+    assert "tools-popover" in arch_text
+    assert "setRailTab" in arch_text
+    assert "setTrendDockExpanded" in arch_text
+    assert "setToolsPopoverOpen" in arch_text
     assert "Guided Tour" in arch_text
     assert "<svg" in arch_svg.read_text(encoding="utf-8")

@@ -1,14 +1,14 @@
 Parameter,Plant_Median,Recommended_Balanced,Delta,Change_%
-Power (Kw),5176.4,4056.87,-1119.53,-21.63
-Power Consumption (MWH),379900.42,342114.15,-37786.27,-9.95
-Power Consumed (KWt/h),4692.82,4065.33,-627.5,-13.37
-Absorbed Power (Kw),4375.62,4042.7,-332.92,-7.61
-Power Consumption (Kw) Max,7217.07,6552.89,-664.18,-9.2
-Power (rotary drive) Kw,657.03,556.41,-100.62,-15.31
+Power (Kw),5176.4,4059.05,-1117.35,-21.59
+Power Consumption (MWH),379900.42,355026.08,-24874.35,-6.55
+Power Consumed (KWt/h),4692.82,4063.33,-629.49,-13.41
+Absorbed Power (Kw),4375.62,4022.18,-353.45,-8.08
+Power Consumption (Kw) Max,7217.07,6539.02,-678.05,-9.4
+Power (rotary drive) Kw,657.03,601.79,-55.24,-8.41
 Kiln Temperature (°C),1354.51,1375.31,20.8,1.54
-Fuel Consumption (kg/h),199.24,182.96,-16.28,-8.17
-Raw Meal Composition (% Limestone),85.14,85.47,0.33,0.39
-Clinker Production Rate (tons/h),91.8,92.72,0.92,1.01
-Oxygen Levels (%),3.67,3.59,-0.07,-2.0
-Kiln Pressure (bar),14.51,13.75,-0.76,-5.26
-Air Flow Rate (m³/h),2031.74,2181.33,149.59,7.36
+Fuel Consumption (kg/h),199.24,183.01,-16.23,-8.14
+Raw Meal Composition (% Limestone),85.14,85.45,0.31,0.37
+Clinker Production Rate (tons/h),91.8,92.91,1.11,1.21
+Oxygen Levels (%),3.67,4.11,0.44,12.03
+Kiln Pressure (bar),14.51,13.74,-0.77,-5.32
+Air Flow Rate (m³/h),2031.74,2203.06,171.32,8.43
